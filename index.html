@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Система моніторингу живлення ПК</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b1020;
+color:white;
+font-family:Arial;
+}
+
+header{
+padding:60px;
+text-align:center;
+background:linear-gradient(135deg,#0f172a,#134e4a);
+}
+
+h1{
+font-size:42px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:#111827;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.value{
+font-size:42px;
+margin-top:10px;
+}
+
+.normal{
+color:#22c55e;
+}
+
+.warning{
+color:#facc15;
+}
+
+.danger{
+color:#ef4444;
+}
+
+.status{
+font-size:28px;
+padding:15px;
+margin-top:20px;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+
+.test{
+background:#2563eb;
+color:white;
+}
+
+footer{
+padding:30px;
+text-align:center;
+color:#999;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Система моніторингу живлення персонального комп’ютера</h1>
+<p>Контроль напруги та температури блоку живлення</p>
+</header>
+
+<div class="cards">
+
+<div class="card">
+<h2>Напруга</h2>
+<div class="value normal" id="v">230 В</div>
+</div>
+
+<div class="card">
+<h2>Потужність</h2>
+<div class="value normal" id="p">410 Вт</div>
+</div>
+
+<div class="card">
+<h2>Температура</h2>
+<div class="value normal" id="t">38°C</div>
+</div>
+
+<div class="card">
+
+<h2>Контролер</h2>
+
+<p id="controller">
+Нормальна робота
+</p>
+
+<div class="status normal" id="state">
+СТАН: НОРМА
+</div>
+
+</div>
+
+</div>
+
+<div style="text-align:center">
+
+<button class="test" onclick="highVoltage()">
+Тест високої напруги
+</button>
+
+<button class="test" onclick="lowVoltage()">
+Тест низької напруги
+</button>
+
+<button class="test" onclick="highTemp()">
+Тест перегріву
+</button>
+
+<button class="test" onclick="lowTemp()">
+Тест низької температури
+</button>
+
+</div>
+
+<footer>
+Кваліфікаційна робота
+</footer>
+
+<script>
+
+const voltage=document.getElementById("v");
+const power=document.getElementById("p");
+const temp=document.getElementById("t");
+const controller=document.getElementById("controller");
+const state=document.getElementById("state");
+
+function check(vv,tt){
+
+if(vv<220){
+
+controller.innerHTML=
+"⚠ Низька напруга — активовано захист";
+
+state.className="status warning";
+
+state.innerHTML=
+"СТАН: ПОПЕРЕДЖЕННЯ";
+
+}
+
+else if(vv>240){
+
+controller.innerHTML=
+"⛔ Висока напруга — блок відключений";
+
+state.className="status danger";
+
+state.innerHTML=
+"СТАН: АВАРІЯ";
+
+}
+
+else if(tt>60){
+
+controller.innerHTML=
+"🔥 Перегрів — аварійне охолодження";
+
+state.className="status danger";
+
+state.innerHTML=
+"СТАН: ПЕРЕГРІВ";
+
+}
+
+else if(tt<20){
+
+controller.innerHTML=
+"❄ Температура нижче норми";
+
+state.className="status warning";
+
+state.innerHTML=
+"СТАН: НИЗЬКА ТЕМПЕРАТУРА";
+
+}
+
+else{
+
+controller.innerHTML=
+"✔ Нормальна робота";
+
+state.className=
+"status normal";
+
+state.innerHTML=
+"СТАН: НОРМА";
+
+}
+
+}
+
+setInterval(()=>{
+
+let vv=
+225+
+Math.floor(Math.random()*16);
+
+let pp=
+380+
+Math.floor(Math.random()*100);
+
+let tt=
+35+
+Math.floor(Math.random()*15);
+
+voltage.innerHTML=
+vv+" В";
+
+power.innerHTML=
+pp+" Вт";
+
+temp.innerHTML=
+tt+"°C";
+
+check(vv,tt);
+
+},2000);
+
+function highVoltage(){
+
+voltage.innerHTML="250 В";
+
+check(250,40);
+
+}
+
+function lowVoltage(){
+
+voltage.innerHTML="205 В";
+
+check(205,40);
+
+}
+
+function highTemp(){
+
+temp.innerHTML="75°C";
+
+check(230,75);
+
+}
+
+function lowTemp(){
+
+temp.innerHTML="15°C";
+
+check(230,15);
+
+}
+
+</script>
+
+</body>
+</html>
